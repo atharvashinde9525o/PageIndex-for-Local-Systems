@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">PageIndex RAG</title>
+  <desc id="desc">A PDF document flows into a section tree and cited page results.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#10213d"/>
+      <stop offset="1" stop-color="#174b61"/>
+    </linearGradient>
+    <linearGradient id="accent" x2="1" y2="0">
+      <stop stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#a5f3fc" fill="none">
+    <path d="M0 255H1200M0 280H1200M0 305H1200M650 0V320M700 0V320M750 0V320M800 0V320M850 0V320M900 0V320M950 0V320M1000 0V320M1050 0V320M1100 0V320M1150 0V320"/>
+  </g>
+  <rect x="52" y="60" width="54" height="5" rx="2" fill="url(#accent)"/>
+  <text x="52" y="132" font-family="Segoe UI,Arial,sans-serif" font-size="58" font-weight="700" fill="#f8fafc">PageIndex RAG</text>
+  <text x="54" y="177" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#cbd5e1">PDF indexing and cited document search</text>
+  <text x="54" y="245" font-family="Segoe UI,Arial,sans-serif" font-size="17" letter-spacing="2" fill="#5eead4">PYTHON  /  STREAMLIT  /  GROQ</text>
+  <g stroke="#75dccc" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M695 92h52l22 22v111h-74zM747 92v23h22M708 138h46M708 154h46M708 170h33"/>
+    <path d="M785 158h32m-9-8 9 8-9 8"/>
+    <path d="M870 132v27m-32 22v-22h64v22"/>
+    <rect x="849" y="101" width="42" height="31" rx="6" fill="#16445a"/>
+    <rect x="820" y="181" width="36" height="30" rx="6" fill="#16445a"/>
+    <rect x="884" y="181" width="36" height="30" rx="6" fill="#16445a"/>
+    <path d="M935 158h32m-9-8 9 8-9 8"/>
+    <rect x="981" y="104" width="149" height="108" rx="12" fill="#16445a"/>
+    <path d="M997 127h79M997 144h113M997 161h90"/>
+  </g>
+  <text x="998" y="194" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#a5f3fc">[p. 4]</text>
+</svg>
