@@ -1,0 +1,18 @@
+[project]
+name = "pageindex-rag"
+version = "1.0.0"
+description = "A PDF indexing and retrieval application."
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf>=1.24.11,<2",
+    "openai>=1.0.0,<2",
+    "python-dotenv>=1.0.0,<2",
+    "streamlit>=1.35.0,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0,<9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
