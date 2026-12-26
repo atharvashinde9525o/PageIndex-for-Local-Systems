@@ -2,7 +2,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
-import fitz
+import pymupdf
 
 
 def test_pdf_index_and_retrieval(tmp_path, monkeypatch):
@@ -46,7 +46,7 @@ def test_pdf_index_and_retrieval(tmp_path, monkeypatch):
         from core.retriever import retrieve
 
         pdf = tmp_path / "sample.pdf"
-        with fitz.open() as doc:
+        with pymupdf.open() as doc:
             page = doc.new_page()
             page.insert_text((72, 72), "1. Introduction")
             page.insert_text((72, 100), "This policy covers annual leave.")

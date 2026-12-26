@@ -2,7 +2,7 @@
 
 import re
 
-import fitz
+import pymupdf
 
 TOC_TAG = "<<TOC_BLOCK>>"
 TOC_ENTRY = re.compile(
@@ -12,7 +12,7 @@ TOC_ENTRY = re.compile(
 
 def extract_pages(pdf_path: str) -> list[tuple[int, str]]:
     pages = []
-    with fitz.open(pdf_path) as doc:
+    with pymupdf.open(pdf_path) as doc:
         if doc.needs_pass:
             raise ValueError("This PDF requires a password.")
 

@@ -1,6 +1,6 @@
 """Tests for page extraction and page numbering."""
 
-import fitz
+import pymupdf
 import pytest
 
 from core.pdf_parser import extract_pages, get_page_text
@@ -8,7 +8,7 @@ from core.pdf_parser import extract_pages, get_page_text
 
 def test_extract_pages_preserves_text_and_numbers(tmp_path):
     path = tmp_path / "sample.pdf"
-    with fitz.open() as doc:
+    with pymupdf.open() as doc:
         page = doc.new_page()
         page.insert_text((72, 72), "1. Introduction")
         page.insert_text((72, 100), "Repeated line")
