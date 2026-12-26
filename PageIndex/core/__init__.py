@@ -1,1 +1,1 @@
-"""PageIndex core modules."""
+"""Core document indexing and retrieval services."""

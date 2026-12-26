@@ -2,6 +2,8 @@
 
 import re
 
+from .pdf_parser import TOC_TAG
+
 STOPWORDS = set("a an the is are was were what who when where why how of and to in for on".split())
 
 
@@ -29,6 +31,8 @@ def retrieve(query: str, tree_root: dict, pages):
     sections = list(_sections(tree_root.get("children", [])))
     ranked = []
     for number, text in pages:
+        if text.startswith(TOC_TAG):
+            continue
         matches = [
             (node, path) for node, path in sections
             if node["start_index"] <= number <= node["end_index"]
@@ -57,6 +61,19 @@ def retrieve(query: str, tree_root: dict, pages):
     _, number, _, node, path = ranked[0]
     return {
         "answer": "\n\n".join(excerpts),
+        "context": "\n\n".join(
+            f"[p. {n}]\n{t[:6000]}" for _, n, t, _, _ in ranked[:3]
+        ),
+        "source_pages": [n for _, n, _, _, _ in ranked[:3]],
+        "source_details": {
+            n: {
+                "section": item.get("title", "—"),
+                "structure": item.get("structure", "—"),
+                "node_id": item.get("node_id", "—"),
+                "navigation_path": list(trail),
+            }
+            for _, n, _, item, trail in ranked[:3]
+        },
         "section": node.get("title", "—"),
         "structure": node.get("structure", "—"),
         "start_page": number,

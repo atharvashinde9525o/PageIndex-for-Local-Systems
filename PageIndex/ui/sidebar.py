@@ -27,8 +27,10 @@ def render_sidebar() -> None:
         st.success(f"Saved: {uploaded_file.name}")
 
         already_indexed = index_exists(uploaded_file.name)
+        rebuild = False
         if already_indexed:
-            st.info("Index already exists. Skipping re-index.")
+            st.info("An index already exists.")
+            rebuild = st.checkbox("Rebuild existing index", value=False)
 
         st.divider()
         st.header("2 · Index Options")
@@ -36,7 +38,7 @@ def render_sidebar() -> None:
         add_description = st.checkbox("Generate doc description", value=True)
         st.divider()
 
-        if st.button("Build Index", use_container_width=True, disabled=already_indexed):
+        if st.button("Build Index", use_container_width=True, disabled=already_indexed and not rebuild):
             with st.spinner("Building index — this may take a few minutes…"):
                 try:
                     pages = extract_pages(str(pdf_path))

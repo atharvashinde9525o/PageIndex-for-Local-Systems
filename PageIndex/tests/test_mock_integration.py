@@ -13,6 +13,26 @@ def test_pdf_index_and_retrieval(tmp_path, monkeypatch):
             assert self.path == "/openai/v1/chat/completions"
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             requests.append(body)
+            system = body["messages"][0]["content"]
+            message = None
+            finish = "stop"
+            if "Verify candidate PDF section headings" in system:
+                candidates = json.loads(body["messages"][-1]["content"])
+                content = json.dumps({"accepted": [item["structure"] for item in candidates]})
+                assert body["response_format"] == {"type": "json_object"}
+            elif body.get("tools") and body["messages"][-1]["role"] == "user":
+                message = {
+                    "role": "assistant", "content": None,
+                    "tool_calls": [{"id": "call_1", "type": "function", "function": {
+                        "name": "search_document", "arguments": json.dumps({"query": "annual leave"})
+                    }}],
+                }
+                content = None
+                finish = "tool_calls"
+            elif body.get("tools"):
+                content = "Annual leave is 20 days. [p. 2]"
+            else:
+                content = "Synthetic section summary."
             response = json.dumps({
                 "id": "mock",
                 "object": "chat.completion",
@@ -20,8 +40,8 @@ def test_pdf_index_and_retrieval(tmp_path, monkeypatch):
                 "model": body["model"],
                 "choices": [{
                     "index": 0,
-                    "message": {"role": "assistant", "content": "Synthetic section summary."},
-                    "finish_reason": "stop",
+                    "message": message or {"role": "assistant", "content": content},
+                    "finish_reason": finish,
                 }],
             }).encode()
             self.send_response(200)
@@ -41,6 +61,7 @@ def test_pdf_index_and_retrieval(tmp_path, monkeypatch):
     monkeypatch.setenv("MODEL_ID", "mock-model")
     try:
         from core import index_store
+        from core.chatbot import answer_question
         from core.index_builder import build_index
         from core.pdf_parser import extract_pages
         from core.retriever import retrieve
@@ -64,6 +85,12 @@ def test_pdf_index_and_retrieval(tmp_path, monkeypatch):
         answer = retrieve("How much annual leave?", tree, pages)
         assert "20 days" in answer["answer"]
         assert "[p. 2]" in answer["answer"]
+        generated = answer_question("How much annual leave?", tree, pages)
+        assert generated["citations"] == [2]
+        assert "20 days" in generated["answer"]
+        assert any("Verify candidate PDF section headings" in r["messages"][0]["content"] for r in requests)
+        assert any(r.get("tools") for r in requests)
+        assert any(r["messages"][-1]["role"] == "tool" for r in requests)
     finally:
         server.shutdown()
         server.server_close()

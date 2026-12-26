@@ -1,1 +1,1 @@
-"""PageIndex tests."""
+"""Test suite for PageIndex RAG."""

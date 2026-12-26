@@ -1,1 +1,1 @@
-"""PageIndex UI package."""
+"""Streamlit presentation components."""

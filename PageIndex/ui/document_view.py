@@ -4,7 +4,7 @@ import logging
 
 import streamlit as st
 
-from core.retriever import retrieve
+from core.chatbot import answer_question
 
 
 logger = logging.getLogger(__name__)
@@ -56,10 +56,12 @@ def render_document_view() -> None:
         if st.button("Get Answer", use_container_width=True) and query.strip():
             with st.spinner("Searching document pages…"):
                 try:
-                    result = retrieve(query.strip(), tree, pages)
-                    st.success("Answer found")
+                    result = answer_question(query.strip(), tree, pages)
                     st.markdown("### Answer")
                     st.write(result["answer"])
+
+                    if not result.get("citations"):
+                        return
 
                     st.divider()
                     st.markdown("### Citation")
@@ -67,6 +69,7 @@ def render_document_view() -> None:
                     c1.metric("Section", result["structure"] or "—")
                     c2.metric("Pages", f"{result['start_page']} – {result['end_page']}")
                     c3.metric("Node ID", result["node_id"])
+                    st.caption(f"**Cited pages:** {', '.join(map(str, result['citations']))}")
                     st.caption(f"**Section title:** {result['section']}")
 
                     st.divider()
